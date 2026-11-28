@@ -25,24 +25,11 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libaudioroute.so', 'libaudioroute-v34.so')
         .binary_regex_replace(
             b'/vendor/lib/liba2dpoffload.so',
-            b'liba2dpoffload_dagu.so\x00\x00\x00\x00\x00\x00',
+            b'liba2dpoffload_dagu.so\x00\x00\x00\x00\x00\x00\x00',
         ),
-    'vendor/lib64/camera/components/com.mi.node.watermark.so': blob_fixup()
-        .add_needed('libpiex_shim.so'),
-    (
-        'vendor/lib64/libalAILDC.so',
-        'vendor/lib64/libalLDC.so',
-        'vendor/lib64/libalhLDC.so',
-    ): blob_fixup()
-        .clear_symbol_version('AHardwareBuffer_allocate')
-        .clear_symbol_version('AHardwareBuffer_describe')
-        .clear_symbol_version('AHardwareBuffer_lock')
-        .clear_symbol_version('AHardwareBuffer_release')
-        .clear_symbol_version('AHardwareBuffer_unlock'),
     (
         'vendor/lib64/libarcsoft_hdrplus_hvx_stub.so',
         'vendor/lib64/libarcsoft_super_night_raw.so',
-        'vendor/lib64/libmialgo_rfs.so',
     ): blob_fixup()
         .clear_symbol_version('remote_handle_close')
         .clear_symbol_version('remote_handle_invoke')
