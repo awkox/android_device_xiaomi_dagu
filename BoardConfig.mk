@@ -12,7 +12,7 @@ DEVICE_PATH := device/xiaomi/dagu
 TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
 
 # Display
-TARGET_SCREEN_DENSITY := 360
+TARGET_SCREEN_DENSITY := 320
 
 # Kernel
 TARGET_KERNEL_CONFIG += vendor/xiaomi/dagu.config
@@ -33,7 +33,7 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/interfaces/peripherals/1.0/default/device_framework_matrix.xml
 
-# Recovery (QTI DRM backend for dual DSI CPHY display)
+# Recovery (QTI DRM backend for dual DSI DPHY display)
 $(call soong_config_set_bool,recovery,target_recovery_uses_qti_drm,true)
 
 # Inherit from the proprietary version
