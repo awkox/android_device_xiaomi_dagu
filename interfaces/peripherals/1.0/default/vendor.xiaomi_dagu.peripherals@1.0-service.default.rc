@@ -8,8 +8,11 @@ on boot
     chown system system /dev/xiaomi-touch
     chmod 0664 /dev/xiaomi-touch
 
-    # Xiaomi Keyboard
-    chown system system /sys/devices/platform/soc/soc:xiaomi_keyboard/xiaomi_keyboard_conn_status
+    # Nanosic Keyboard
+    chown system system /sys/class/nanodev/nanodev0/_version176x
+    chmod 0664 /sys/class/nanodev/nanodev0/_version176x
+    chown system system /sys/class/nanodev/nanodev0/_sleep803x
+    chmod 0664 /sys/class/nanodev/nanodev0/_sleep803x
 
 service vendor.dagu-peripherals-hal-1-0 /vendor/bin/hw/vendor.xiaomi_dagu.peripherals@1.0-service.default
     class main

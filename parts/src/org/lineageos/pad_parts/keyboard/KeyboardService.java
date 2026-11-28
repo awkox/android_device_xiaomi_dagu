@@ -6,34 +6,41 @@
 package org.lineageos.pad_parts.keyboard;
 
 import android.app.Service;
-import android.content.Context;
 import android.content.Intent;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.util.Log;
 
-import org.lineageos.pad_parts.R;
-
-public class KeyboardService extends Service implements KeyboardObserver.KeyboardListener {
+public class KeyboardService extends Service {
 
     private static final String TAG = "KeyboardService";
     private static final boolean DEBUG = true;
+    private static final long KEYBOARD_POLL_INTERVAL_MS = 1000;
 
-    private KeyboardObserver mObserver;
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private Boolean mLastConnected;
+
+    private final Runnable mKeyboardPoller = new Runnable() {
+        @Override
+        public void run() {
+            onKeyboardConnected(KeyboardUtils.isKeyboardConnected());
+            mHandler.postDelayed(this, KEYBOARD_POLL_INTERVAL_MS);
+        }
+    };
 
     @Override
     public void onCreate() {
         if (DEBUG) Log.d(TAG, "Creating service");
         super.onCreate();
 
-        mObserver = new KeyboardObserver(this);
-
-        mObserver.startWatching();
         KeyboardUtils.enableKeyboard(true);
 
-        // The observer only reports from FileObserver MODIFY events, so a
-        // service that starts with the case already attached would never
-        // apply the IME policy until the next event. Apply it now.
+        // Apply the IME policy immediately; the poller only reports later
+        // changes and would otherwise leave an already-connected keyboard
+        // unnoticed until the first interval.
         onKeyboardConnected(KeyboardUtils.isKeyboardConnected());
+        mHandler.post(mKeyboardPoller);
     }
 
     @Override
@@ -47,7 +54,7 @@ public class KeyboardService extends Service implements KeyboardObserver.Keyboar
         if (DEBUG) Log.d(TAG, "Destroying service");
         super.onDestroy();
 
-        mObserver.stopWatching();
+        mHandler.removeCallbacks(mKeyboardPoller);
         KeyboardUtils.enableKeyboard(false);
     }
 
@@ -56,8 +63,11 @@ public class KeyboardService extends Service implements KeyboardObserver.Keyboar
         return null;
     }
 
-    @Override
     public void onKeyboardConnected(boolean connected) {
+        if (mLastConnected != null && connected == mLastConnected) {
+            return;
+        }
+        mLastConnected = connected;
         KeyboardUtils.setShowImeWithHardKeyboard(this, !connected);
     }
 }

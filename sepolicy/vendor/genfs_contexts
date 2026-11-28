@@ -23,8 +23,9 @@ genfscon sysfs /devices/platform/soc/980000.i2c/i2c-0/0-0055/verify_digest      
 genfscon sysfs /devices/platform/soc/a94000.i2c/i2c-5/5-0055/verify_digest                             u:object_r:vendor_sysfs_battery_supply:s0
 
 
-# Xiaomi Keyboard
-genfscon sysfs /devices/platform/soc/soc:xiaomi_keyboard/xiaomi_keyboard_conn_status                   u:object_r:sysfs_keyboard_status:s0
+# Nanosic Keyboard
+genfscon sysfs /devices/virtual/nanodev/nanodev0/_version176x                                          u:object_r:sysfs_keyboard_status:s0
+genfscon sysfs /devices/virtual/nanodev/nanodev0/_sleep803x                                            u:object_r:sysfs_keyboard_status:s0
 
 # Axion Performance mode (dirty_writeback_centisecs already in system sepolicy)
 genfscon proc /sys/vm/vfs_cache_pressure            u:object_r:proc_drop_caches:s0

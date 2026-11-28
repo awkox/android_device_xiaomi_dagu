@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include <string>
+
 #include <android-base/logging.h>
 
 #include <vendor/xiaomi_dagu/peripherals/1.0/IPeripherals.h>
@@ -17,7 +19,13 @@ using ::android::sp;
 using ::android::hardware::Return;
 using ::android::hardware::Void;
 
-#define KEYBOARD_STATUS_PATH "/sys/devices/platform/soc/soc:xiaomi_keyboard/xiaomi_keyboard_conn_status"
+// dagu uses the nanosic,803 keyboard controller. Writing _version176x asks the
+// controller to refresh the Hall sensor state, which is then reported in the
+// "Connected=[x]" string. The sleep pin is active low: 1 wakes the controller
+// and 0 puts it to sleep.
+#define KEYBOARD_STATUS_PATH "/sys/class/nanodev/nanodev0/_version176x"
+#define KEYBOARD_SLEEP_PATH "/sys/class/nanodev/nanodev0/_sleep803x"
+#define KEYBOARD_STATUS_QUERY_DELAY_US 50000
 
 #define TOUCH_DEV_PATH "/dev/xiaomi-touch"
 #define SET_CUR_VALUE 0
@@ -44,6 +52,12 @@ public:
     Return<bool> isKeyboardConnected() override;
 
 private:
+    static bool ReadLine(const char* path, std::string* content);
+    static bool WriteString(const char* path, const std::string& content);
+
+    static bool ReadKeyboardConnected();
+    static bool WriteKeyboardEnable(bool enable);
+
     bool mStylusEnabled;
     bool mKeyboardEnabled;
 };

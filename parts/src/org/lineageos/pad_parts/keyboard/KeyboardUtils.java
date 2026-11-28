@@ -21,8 +21,6 @@ public class KeyboardUtils {
     private static final String TAG = "KeyboardUtils";
     private static final boolean DEBUG = true;
 
-    protected static final String KEYBOARD_STATUS_PATH = "/sys/devices/platform/soc/soc:xiaomi_keyboard/xiaomi_keyboard_conn_status";
-
     public static void startService(Context context) {
         if (DEBUG) Log.d(TAG, "Starting service");
         context.startServiceAsUser(new Intent(context, KeyboardService.class), UserHandle.CURRENT);
