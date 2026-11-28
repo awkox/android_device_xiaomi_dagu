@@ -65,8 +65,7 @@ PRODUCT_PACKAGES += \
     FrameworkResOverlayDevice \
     LineageSDKOverlayDevice \
     SettingsOverlayDevice \
-    SettingsProviderOverlayDevice \
-    SystemUIOverlayDevice
+    SettingsProviderOverlayDevice
 
 # Permissions
 PRODUCT_COPY_FILES += \
