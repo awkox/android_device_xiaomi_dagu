@@ -6,16 +6,16 @@
 # A/B
 TARGET_IS_VAB := true
 
-# No vibrator motor on elish
+# No vibrator motor on dagu
 TARGET_DISABLE_VIBRATOR := true
 
-# Is tablet
-TARGET_IS_TABLET := true
+# Is tablet (false because dagu has cellular modem)
+TARGET_IS_TABLET := false
 
 # Inherit from sm8250-common
 $(call inherit-product, device/xiaomi/sm8250-common/kona.mk)
 
-# No vibrator motor on elish
+# No vibrator motor on dagu
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/unavailable-features.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/unavailable-features.xml
 
@@ -38,17 +38,14 @@ PRODUCT_PACKAGES += \
     libmegface \
     libpiex_shim
 
-# Fingerprint
-TARGET_SUPPORTS_FINGERPRINT := true
-
 # Parts
 PRODUCT_PACKAGES += \
     MiPadParts
 
 PRODUCT_PACKAGES += \
-    vendor.xiaomi_elish.peripherals@1.0-service.default
+    vendor.xiaomi_dagu.peripherals@1.0-service.default
 
-$(call soong_config_set_bool, xiaomi_elish_peripherals, stylus_use_old_driver, true)
+$(call soong_config_set_bool, xiaomi_dagu_peripherals, stylus_use_old_driver, true)
 
 # Stylus button bridge (BLE keyboard -> BTN_STYLUS via uinput)
 PRODUCT_PACKAGES += \
@@ -60,7 +57,7 @@ PRODUCT_PACKAGES += \
 
 # Rootdir
 PRODUCT_PACKAGES += \
-    init.elish.rc
+    init.dagu.rc
 
 # RRO Overlays
 PRODUCT_PACKAGES += \
@@ -73,7 +70,7 @@ PRODUCT_PACKAGES += \
 
 # Permissions
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml
+    frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
 
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 30
@@ -83,4 +80,4 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
 # Inherit from vendor blobs
-$(call inherit-product, vendor/xiaomi/elish/elish-vendor.mk)
+$(call inherit-product, vendor/xiaomi/dagu/dagu-vendor.mk)

@@ -10,13 +10,13 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
-# Inherit from elish device
-$(call inherit-product, device/xiaomi/elish/device.mk)
+# Inherit from dagu device
+$(call inherit-product, device/xiaomi/dagu/device.mk)
 
 PRODUCT_CHARACTERISTICS := tablet
 
-PRODUCT_NAME := lineage_elish
-PRODUCT_DEVICE := elish
+PRODUCT_NAME := lineage_dagu
+PRODUCT_DEVICE := dagu
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Xiaomi
 PRODUCT_MODEL := M2105K81AC
@@ -24,4 +24,4 @@ PRODUCT_MODEL := M2105K81AC
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildFingerprint=Xiaomi/elish/elish:13/RKQ1.211001.001/V816.0.2.0.TKYCNXM:user/release-keys
+    BuildFingerprint=Xiaomi/dagu/dagu:13/TKQ1.221114.001/V816.0.3.0.TKZCNXM:user/release-keys

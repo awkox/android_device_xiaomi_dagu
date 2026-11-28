@@ -4,6 +4,6 @@
 //
 
 hidl_package_root {
-    name: "vendor.xiaomi_elish",
-    path: "device/xiaomi/elish/interfaces",
+    name: "vendor.xiaomi_dagu",
+    path: "device/xiaomi/dagu/interfaces",
 }
